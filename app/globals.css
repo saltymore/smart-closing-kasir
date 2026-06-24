@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS — Smart Closing Kasir
+   Palette: biru tua mendalam (trust, finansial) + putih bersih.
+   Display face: Lexend (tegas, sangat legible untuk angka di HP).
+   Body face: Inter (netral, nyaman dibaca panjang).
+   ============================================================ */
+
+:root {
+  /* Primary - biru tua mendalam, bukan biru generic */
+  --color-navy-950: #0a1628;
+  --color-navy-900: #0e1f3d;
+  --color-navy-800: #15294f;
+  --color-navy-700: #1c3563;
+  --color-navy-600: #284a87;
+  --color-navy-500: #3661ad;
+  --color-navy-100: #e6ecf7;
+  --color-navy-50: #f3f6fc;
+
+  /* Status colors */
+  --color-status-aman: #0f9d6e;
+  --color-status-aman-bg: #e7f7f0;
+  --color-status-plus: #d99a1f;
+  --color-status-plus-bg: #fdf3e0;
+  --color-status-minus: #d6453d;
+  --color-status-minus-bg: #fceeed;
+
+  --background: #f7f9fc;
+  --foreground: var(--color-navy-950);
+
+  --font-display: var(--font-lexend);
+  --font-body: var(--font-inter);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-navy-950: var(--color-navy-950);
+  --color-navy-900: var(--color-navy-900);
+  --color-navy-800: var(--color-navy-800);
+  --color-navy-700: var(--color-navy-700);
+  --color-navy-600: var(--color-navy-600);
+  --color-navy-500: var(--color-navy-500);
+  --color-navy-100: var(--color-navy-100);
+  --color-navy-50: var(--color-navy-50);
+
+  --color-status-aman: var(--color-status-aman);
+  --color-status-aman-bg: var(--color-status-aman-bg);
+  --color-status-plus: var(--color-status-plus);
+  --color-status-plus-bg: var(--color-status-plus-bg);
+  --color-status-minus: var(--color-status-minus);
+  --color-status-minus-bg: var(--color-status-minus-bg);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), Arial, Helvetica, sans-serif;
+}
+
+/* Tabular numbers — penting untuk angka uang yang sejajar di tabel/kartu */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar tipis untuk tabel horizontal di mobile */
+.thin-scrollbar::-webkit-scrollbar {
+  height: 6px;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-navy-100);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
